@@ -128,6 +128,8 @@ python covpct.py results/cov-hypothesis.json
 
 GitHub дахь `bb1fca7` commit-ийг шинэ хавтсанд clone хийж, шинэ `venv`-д шаардлагуудыг суулгаад энгийн `pytest` discovery ажиллуулсан. [Шинэ clone-ийн гаралт](results/fresh-clone-windows.txt): **341 passed, 12 xfailed**, нийт 353 тест; [хамралт](results/cov-fresh-clone-windows.json) нь **Line 39/39, Branch 30/30**. `calc.py`-ийн Starter-тай хийсэн diff хоосон. Шинэ clone-д `.hypothesis/` сан, өмнөх venv байгаагүй.
 
+Эцсийн Ubuntu багцтай `6918381` commit-ийг GitHub-аас дахин шинэ `/home/muba/lab13-fresh-clone-20261210` хавтсанд clone хийсэн. Шинэ venv-д шаардлагуудыг [дахин суулгаад](results/fresh-clone-linux-install.txt) бүх тестийг default discovery-оор ажиллуулсан. [Бодит гаралт](results/fresh-clone-linux.txt): **329 passed, 13 xfailed**, нийт 342 тест; [хамралт](results/cov-fresh-clone-linux.json) нь **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**. Starter-тай харьцуулсан `calc.py`, `requirements.txt`, `pyproject.toml`, `covpct.py`-ийн diff бүгд хоосон. Windows-оос тестийн тоо ялгарсан нь Pynguin-ийн Ubuntu дээр шинээр үүсгэсэн багц 13 тесттэй болсонтой холбоотой; бусад багцын тоо өөрчлөгдөөгүй.
+
 ## Эх сурвалж
 
 Багшийн Teams дахь Lab 13 заавар болон `calc.py`-ийн толгойн спецификацийг ашигласан. Хэрэгслийн ажиллуулах нөхцөлийг [Pynguin Quickstart](https://pynguin.readthedocs.io/latest/user/quickstart.html)-аас шалгасан. Багшийн Word файл, starter архивыг репод оруулаагүй.
