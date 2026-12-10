@@ -1,0 +1,6 @@
+Started: 2026-12-10T15:39:05.411822+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" covpct.py results/cov-hypothesis.json
+
+results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+
+Exit code: 0
