@@ -1,0 +1,6 @@
+Started: 2026-12-10T15:41:35.866119+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" covpct.py results/cov-ai2-before.json
+
+results/cov-ai2-before.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+
+Exit code: 0
