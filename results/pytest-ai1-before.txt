@@ -1,0 +1,43 @@
+Started: 2026-12-10T15:40:07.350029+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pytest tests_ai1 --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-ai1-before.json
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 39 items
+
+tests_ai1\test_calc.py ...............................F.......           [100%]
+
+================================== FAILURES ===================================
+_______________________ test_total_score_invalid[1-41] ________________________
+
+field = 1, value = 41
+
+    @pytest.mark.parametrize("field,value", [
+        (0, -1), (0, 11), (1, -1), (1, 41), (1, 51),
+        (2, -1), (2, 11), (3, -1), (3, 11), (4, -1), (4, 31),
+    ])
+    def test_total_score_invalid(field, value):
+        values = [0, 0, 0, 0, 0]
+        values[field] = value
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc.py:58: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.15-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      2     30      2    94%   41, 56
+-----------------------------------------------------
+TOTAL        39      2     30      2    94%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc.py::test_total_score_invalid[1-41] - Failed: DID N...
+======================== 1 failed, 38 passed in 0.52s =========================
+
+Exit code: 1
