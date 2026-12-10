@@ -123,7 +123,9 @@ pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing --cov-
 python covpct.py results/cov-hypothesis.json
 ```
 
-`calc.py`-г өөрчлөлгүй үлдээснийг `git diff e6fce1c HEAD -- calc.py`-аар шалгаж болно. Эхний улаан багцууд, дараах strict xfail тэмдэглэгээ, хоёр AI-ийн baseline ба давталтууд тус тусын бодит commit-д бий. Тест, тайланг AI-ийн тусламжтай бэлтгэж, бүх дурдсан үр дүнг хадгалсан командын гаралтаар шалгасан.
+`calc.py`-г өөрчлөлгүй үлдээснийг `git diff Starter HEAD -- calc.py`-аар шалгаж болно (`Starter` tag нь `e6fce1c` анхны commit). Эхний улаан багцууд, дараах strict xfail тэмдэглэгээ, хоёр AI-ийн baseline ба давталтууд тус тусын бодит commit-д бий. Тест, тайланг AI-ийн тусламжтай бэлтгэж, бүх дурдсан үр дүнг хадгалсан командын гаралтаар шалгасан.
+
+GitHub дахь `bb1fca7` commit-ийг шинэ хавтсанд clone хийж, шинэ `venv`-д шаардлагуудыг суулгаад энгийн `pytest` discovery ажиллуулсан. [Шинэ clone-ийн гаралт](results/fresh-clone-windows.txt): **341 passed, 12 xfailed**, нийт 353 тест; [хамралт](results/cov-fresh-clone-windows.json) нь **Line 39/39, Branch 30/30**. `calc.py`-ийн Starter-тай хийсэн diff хоосон. Шинэ clone-д `.hypothesis/` сан, өмнөх venv байгаагүй.
 
 ## Эх сурвалж
 

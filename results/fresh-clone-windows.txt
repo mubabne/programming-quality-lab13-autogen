@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\.lab13-work\verification-windows
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 353 items
+
+tests_ai1\test_calc.py ...............................x.........         [ 11%]
+tests_ai2\test_calc.py ................................................. [ 25%]
+....................................................................xxxx [ 45%]
+.................xxx..................................                   [ 61%]
+tests_ai2\test_iteration.py ............................................ [ 73%]
+......................xx.................                                [ 85%]
+tests_hypothesis\test_properties.py ........................x...         [ 93%]
+tests_pynguin\test_calc.py .......................x                      [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.15-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-fresh-clone-windows.json
+======================= 341 passed, 12 xfailed in 3.56s =======================
