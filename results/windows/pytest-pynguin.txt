@@ -1,0 +1,24 @@
+Started: 2026-12-10T15:36:46.714965+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pytest tests_pynguin --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-pynguin.json
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 24 items
+
+tests_pynguin\test_calc.py .......................x                      [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.15-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      1     30      1    97%   53
+-----------------------------------------------------
+TOTAL        39      1     30      1    97%
+Coverage JSON written to file results/cov-pynguin.json
+======================== 23 passed, 1 xfailed in 0.99s ========================
+
+Exit code: 0

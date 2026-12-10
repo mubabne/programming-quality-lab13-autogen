@@ -1,0 +1,13 @@
+Started: 2026-12-10T15:35:02.770452+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -c "import sys,platform,importlib.metadata as m; print(sys.version); print(platform.platform()); [print(p+'=='+m.version(p)) for p in ['pynguin','hypothesis','pytest','pytest-cov','mutmut']]; import calc; print('letter_grade(95):',calc.letter_grade(95))"
+
+3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]
+Windows-11-10.0.26300-SP0
+pynguin==0.48.0
+hypothesis==6.170.36
+pytest==8.4.2
+pytest-cov==7.1.0
+mutmut==3.10.0
+letter_grade(95): A
+
+Exit code: 0
