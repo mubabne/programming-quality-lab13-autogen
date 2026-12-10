@@ -1,9 +1,979 @@
-Started: 2026-12-10T15:35:11.182229+08:00
-Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pynguin --project-path . --module-name calc --output-path tests_pynguin --maximum-search-time 60 --seed 270045
+Started: 2026-12-10T16:14:16.749990+08:00
+Command: /home/muba/lab13-autogen-linux-20261210/venv/bin/python -m pynguin --project-path . --module-name calc --output-path tests_pynguin --maximum-search-time 60 --seed 270045 -v
 
-Experienced timeout from test-case execution
-Experienced timeout from test-case execution
-Experienced timeout from test-case execution
-Experienced timeout from test-case execution
+[16:14:27] INFO     Starting Pynguin client with master-worker      client.py:40
+                    architecture                                                
+           INFO     [Worker-3702] Worker process started (PID:      worker.py:97
+                    3702)                                                       
+           INFO     [Worker-3702] Start Pynguin Test            generator.py:146
+                    Generation…                                                 
+           INFO     [Worker-3702] Collecting static constants   generator.py:381
+                    from module under test                                      
+           INFO     [Worker-3702] Constants found: 31           generator.py:393
+           INFO     [Worker-3702] Setting up runtime collection generator.py:398
+                    of constants                                                
+[16:14:28] INFO     [Worker-3702] Analyzed project to create test module.py:2031
+                    cluster                                                     
+           INFO     [Worker-3702] Modules:       1                module.py:2032
+           INFO     [Worker-3702] Functions:     4                module.py:2033
+           INFO     [Worker-3702] Classes:      11                module.py:2034
+           INFO     [Worker-3702] Using seed 270045             generator.py:362
+           INFO     [Worker-3702] Using        generationalgorithmfactory.py:324
+                    strategy:                                                   
+                    Algorithm.DYNAMOSA                                          
+           INFO     [Worker-3702] Instantiated generationalgorithmfactory.py:416
+                    55 fitness functions                                        
+           INFO     [Worker-3702] Using        generationalgorithmfactory.py:366
+                    CoverageArchive                                             
+           INFO     [Worker-3702] Using        generationalgorithmfactory.py:341
+                    selection function:                                         
+                    Selection.RANK_SELECTION                                    
+           INFO     [Worker-3702] Using        generationalgorithmfactory.py:354
+                    crossover function:                                         
+                    SinglePointRelativeCrossOv                                  
+                    er                                                          
+           INFO     [Worker-3702] Using        generationalgorithmfactory.py:377
+                    ranking function:                                           
+                    RankBasedPreferenceSorting                                  
+           INFO     [Worker-3702] Start generating test cases  generator.py:1218
+[16:14:29] INFO     [Worker-3702] Initial Population,       searchobserver.py:75
+                    Coverage: 0.272727                                          
+[16:14:31] INFO     [Worker-3702] Iteration:       1,       searchobserver.py:81
+                    Coverage: 0.272727                                          
+[16:14:32] INFO     [Worker-3702] Iteration:       2,       searchobserver.py:81
+                    Coverage: 0.290909                                          
+           INFO     [Worker-3702] Iteration:       3,       searchobserver.py:81
+                    Coverage: 0.309091                                          
+[16:14:33] INFO     [Worker-3702] Iteration:       4,       searchobserver.py:81
+                    Coverage: 0.309091                                          
+           INFO     [Worker-3702] Iteration:       5,       searchobserver.py:81
+                    Coverage: 0.309091                                          
+[16:14:34] INFO     [Worker-3702] Iteration:       6,       searchobserver.py:81
+                    Coverage: 0.327273                                          
+           INFO     [Worker-3702] Iteration:       7,       searchobserver.py:81
+                    Coverage: 0.327273                                          
+           INFO     [Worker-3702] Iteration:       8,       searchobserver.py:81
+                    Coverage: 0.363636                                          
+[16:14:35] INFO     [Worker-3702] Iteration:       9,       searchobserver.py:81
+                    Coverage: 0.363636                                          
+           INFO     [Worker-3702] Iteration:      10,       searchobserver.py:81
+                    Coverage: 0.363636                                          
+           INFO     [Worker-3702] Iteration:      11,       searchobserver.py:81
+                    Coverage: 0.400000                                          
+[16:14:36] INFO     [Worker-3702] Iteration:      12,       searchobserver.py:81
+                    Coverage: 0.400000                                          
+[16:14:37] INFO     [Worker-3702] Iteration:      13,       searchobserver.py:81
+                    Coverage: 0.400000                                          
+[16:14:38] INFO     [Worker-3702] Iteration:      14,       searchobserver.py:81
+                    Coverage: 0.436364                                          
+[16:14:39] INFO     [Worker-3702] Iteration:      15,       searchobserver.py:81
+                    Coverage: 0.436364                                          
+           INFO     [Worker-3702] Iteration:      16,       searchobserver.py:81
+                    Coverage: 0.454545                                          
+[16:14:40] INFO     [Worker-3702] Iteration:      17,       searchobserver.py:81
+                    Coverage: 0.454545                                          
+           INFO     [Worker-3702] Iteration:      18,       searchobserver.py:81
+                    Coverage: 0.454545                                          
+[16:14:41] INFO     [Worker-3702] Iteration:      19,       searchobserver.py:81
+                    Coverage: 0.454545                                          
+           INFO     [Worker-3702] Iteration:      20,       searchobserver.py:81
+                    Coverage: 0.454545                                          
+           INFO     [Worker-3702] Iteration:      21,       searchobserver.py:81
+                    Coverage: 0.472727                                          
+[16:14:42] INFO     [Worker-3702] Iteration:      22,       searchobserver.py:81
+                    Coverage: 0.472727                                          
+           INFO     [Worker-3702] Iteration:      23,       searchobserver.py:81
+                    Coverage: 0.472727                                          
+[16:14:43] INFO     [Worker-3702] Iteration:      24,       searchobserver.py:81
+                    Coverage: 0.472727                                          
+           INFO     [Worker-3702] Iteration:      25,       searchobserver.py:81
+                    Coverage: 0.472727                                          
+           INFO     [Worker-3702] Iteration:      26,       searchobserver.py:81
+                    Coverage: 0.545455                                          
+           INFO     [Worker-3702] Iteration:      27,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+[16:14:44] INFO     [Worker-3702] Iteration:      28,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+[16:14:45] INFO     [Worker-3702] Iteration:      29,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+           INFO     [Worker-3702] Iteration:      30,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+[16:14:46] INFO     [Worker-3702] Iteration:      31,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+           INFO     [Worker-3702] Iteration:      32,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+[16:14:47] INFO     [Worker-3702] Iteration:      33,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+[16:14:49] INFO     [Worker-3702] Iteration:      34,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+           INFO     [Worker-3702] Iteration:      35,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+           INFO     [Worker-3702] Iteration:      36,       searchobserver.py:81
+                    Coverage: 0.563636                                          
+           INFO     [Worker-3702] Iteration:      37,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:50] INFO     [Worker-3702] Iteration:      38,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      39,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:51] INFO     [Worker-3702] Iteration:      40,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      41,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      42,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:52] INFO     [Worker-3702] Iteration:      43,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:53] INFO     [Worker-3702] Iteration:      44,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:54] INFO     [Worker-3702] Iteration:      45,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:56] INFO     [Worker-3702] Iteration:      46,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:57] INFO     [Worker-3702] Iteration:      47,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      48,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      49,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:58] INFO     [Worker-3702] Iteration:      50,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      51,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:14:59] INFO     [Worker-3702] Iteration:      52,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      53,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:00] INFO     [Worker-3702] Iteration:      54,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      55,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      56,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:01] INFO     [Worker-3702] Iteration:      57,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      58,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:02] INFO     [Worker-3702] Iteration:      59,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      60,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:03] INFO     [Worker-3702] Iteration:      61,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      62,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:04] INFO     [Worker-3702] Iteration:      63,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      64,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+[16:15:06] INFO     [Worker-3702] Iteration:      65,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      66,       searchobserver.py:81
+                    Coverage: 0.581818                                          
+           INFO     [Worker-3702] Iteration:      67,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:07] INFO     [Worker-3702] Iteration:      68,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      69,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:08] INFO     [Worker-3702] Iteration:      70,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:09] INFO     [Worker-3702] Iteration:      71,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:10] INFO     [Worker-3702] Iteration:      72,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:11] INFO     [Worker-3702] Iteration:      73,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      74,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:12] INFO     [Worker-3702] Iteration:      75,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      76,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      77,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:13] INFO     [Worker-3702] Iteration:      78,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:14] INFO     [Worker-3702] Iteration:      79,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:16] INFO     [Worker-3702] Iteration:      80,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:17] INFO     [Worker-3702] Iteration:      81,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:18] INFO     [Worker-3702] Iteration:      82,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:20] INFO     [Worker-3702] Iteration:      83,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:21] INFO     [Worker-3702] Iteration:      84,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:22] INFO     [Worker-3702] Iteration:      85,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      86,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      87,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:24] INFO     [Worker-3702] Iteration:      88,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      89,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      90,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:25] INFO     [Worker-3702] Iteration:      91,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      92,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      93,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:26] INFO     [Worker-3702] Iteration:      94,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      95,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:27] INFO     [Worker-3702] Iteration:      96,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      97,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      98,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:      99,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+[16:15:28] INFO     [Worker-3702] Iteration:     100,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Iteration:     101,       searchobserver.py:81
+                    Coverage: 0.709091                                          
+           INFO     [Worker-3702] Stopping condition reached   generator.py:1223
+           INFO     [Worker-3702] Used search time: 60/60      generator.py:1225
+           INFO     [Worker-3702] Used memory:                 generator.py:1225
+                    77.734375/3000.0 MB                                         
+           INFO     [Worker-3702] Stop generating test cases   generator.py:1226
+           INFO     [Worker-3702] Start generating assertions  generator.py:1657
+           INFO     [Worker-3702] Setup mutation generator     generator.py:1624
+           INFO     [Worker-3702] Import module calc           generator.py:1626
+           INFO     [Worker-3702] Mutate module calc           generator.py:1630
+[16:15:29] INFO     [Worker-3702] Generated 230 mutants        generator.py:1650
+[16:15:30] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   1/230                                              
+[16:15:31] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   2/230                                              
+[16:15:32] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   3/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   4/230                                              
+[16:15:33] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   5/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   6/230                                              
+[16:15:34] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   7/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   8/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant   9/230                                              
+[16:15:35] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  10/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  11/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  12/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  13/230                                              
+[16:15:36] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  14/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  15/230                                              
+[16:15:37] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  16/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  17/230                                              
+[16:15:38] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  18/230                                              
+[16:15:39] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  19/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  20/230                                              
+[16:15:40] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  21/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  22/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  23/230                                              
+[16:15:41] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  24/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  25/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  26/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  27/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  28/230                                              
+[16:15:42] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  29/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  30/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  31/230                                              
+[16:15:43] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  32/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  33/230                                              
+[16:15:44] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  34/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  35/230                                              
+[16:15:45] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  36/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  37/230                                              
+[16:15:46] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  38/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  39/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  40/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  41/230                                              
+[16:15:47] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  42/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  43/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  44/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  45/230                                              
+[16:15:48] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  46/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  47/230                                              
+[16:15:49] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  48/230                                              
+[16:15:50] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  49/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  50/230                                              
+[16:15:51] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  51/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  52/230                                              
+[16:15:52] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  53/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  54/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  55/230                                              
+[16:15:53] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  56/230                                              
+[16:15:54] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  57/230                                              
+[16:15:55] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  58/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  59/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  60/230                                              
+[16:15:56] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  61/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  62/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  63/230                                              
+[16:15:57] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  64/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  65/230                                              
+[16:15:58] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  66/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  67/230                                              
+[16:15:59] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  68/230                                              
+[16:16:00] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  69/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  70/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  71/230                                              
+[16:16:01] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  72/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  73/230                                              
+[16:16:02] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  74/230                                              
+[16:16:03] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  75/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  76/230                                              
+[16:16:04] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  77/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  78/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  79/230                                              
+[16:16:05] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  80/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  81/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  82/230                                              
+[16:16:06] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  83/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  84/230                                              
+[16:16:07] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  85/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  86/230                                              
+[16:16:08] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  87/230                                              
+[16:16:09] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  88/230                                              
+[16:16:11] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  89/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  90/230                                              
+[16:16:12] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  91/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  92/230                                              
+[16:16:25] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  93/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  94/230                                              
+[16:16:26] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  95/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  96/230                                              
+[16:16:27] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  97/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  98/230                                              
+[16:16:28] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant  99/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 100/230                                              
+[16:16:29] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 101/230                                              
+[16:16:30] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 102/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 103/230                                              
+[16:16:31] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 104/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 105/230                                              
+[16:16:32] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 106/230                                              
+[16:16:33] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 107/230                                              
+[16:16:34] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 108/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 109/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 110/230                                              
+[16:16:35] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 111/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 112/230                                              
+[16:16:36] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 113/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 114/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 115/230                                              
+[16:16:37] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 116/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 117/230                                              
+[16:16:38] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 118/230                                              
+[16:16:39] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 119/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 120/230                                              
+[16:16:40] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 121/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 122/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 123/230                                              
+[16:16:41] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 124/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 125/230                                              
+[16:16:42] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 126/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 127/230                                              
+[16:16:43] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 128/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 129/230                                              
+[16:16:44] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 130/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 131/230                                              
+[16:16:45] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 132/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 133/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 134/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 135/230                                              
+[16:16:46] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 136/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 137/230                                              
+[16:16:47] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 138/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 139/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 140/230                                              
+[16:16:48] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 141/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 142/230                                              
+[16:16:49] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 143/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 144/230                                              
+[16:16:50] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 145/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 146/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 147/230                                              
+[16:16:51] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 148/230                                              
+[16:16:52] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 149/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 150/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 151/230                                              
+[16:16:53] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 152/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 153/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 154/230                                              
+[16:16:54] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 155/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 156/230                                              
+[16:16:55] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 157/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 158/230                                              
+[16:16:56] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 159/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 160/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 161/230                                              
+[16:16:57] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 162/230                                              
+[16:16:58] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 163/230                                              
+[16:16:59] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 164/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 165/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 166/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 167/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 168/230                                              
+[16:17:00] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 169/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 170/230                                              
+[16:17:01] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 171/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 172/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 173/230                                              
+[16:17:02] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 174/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 175/230                                              
+[16:17:03] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 176/230                                              
+[16:17:04] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 177/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 178/230                                              
+[16:17:06] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 179/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 180/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 181/230                                              
+[16:17:07] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 182/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 183/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 184/230                                              
+[16:17:08] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 185/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 186/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 187/230                                              
+[16:17:09] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 188/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 189/230                                              
+[16:17:10] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 190/230                                              
+[16:17:11] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 191/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 192/230                                              
+[16:17:12] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 193/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 194/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 195/230                                              
+[16:17:13] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 196/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 197/230                                              
+[16:17:14] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 198/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 199/230                                              
+[16:17:15] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 200/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 201/230                                              
+[16:17:16] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 202/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 203/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 204/230                                              
+[16:17:17] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 205/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 206/230                                              
+[16:17:18] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 207/230                                              
+[16:17:19] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 208/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 209/230                                              
+[16:17:20] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 210/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 211/230                                              
+[16:17:21] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 212/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 213/230                                              
+[16:17:22] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 214/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 215/230                                              
+[16:17:23] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 216/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 217/230                                              
+[16:17:24] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 218/230                                              
+[16:17:25] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 219/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 220/230                                              
+[16:17:26] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 221/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 222/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 223/230                                              
+[16:17:27] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 224/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 225/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 226/230                                              
+[16:17:28] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 227/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 228/230                                              
+           INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 229/230                                              
+[16:17:29] INFO     [Worker-3702] Running tests on     assertiongenerator.py:409
+                    mutant 230/230                                              
+           INFO     [Worker-3702] Mutant 6 killed by   assertiongenerator.py:716
+                    Test(s): 0, 1, 4, 5, 10, 11                                 
+           INFO     [Worker-3702] Mutant 7 killed by   assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 10, 11                                    
+           INFO     [Worker-3702] Mutant 8 killed by   assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 10                                        
+           INFO     [Worker-3702] Mutant 9 killed by   assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 10 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 11 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+[16:17:30] INFO     [Worker-3702] Mutant 12 killed by  assertiongenerator.py:716
+                    Test(s): 0, 1, 4, 5, 10, 11                                 
+           INFO     [Worker-3702] Mutant 13 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 3, 4, 7, 12                                  
+           INFO     [Worker-3702] Mutant 15 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 16 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 17 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 18 killed by  assertiongenerator.py:716
+                    Test(s): 3, 4, 8                                            
+           INFO     [Worker-3702] Mutant 19 killed by  assertiongenerator.py:716
+                    Test(s): 3, 9                                               
+           INFO     [Worker-3702] Mutant 20 killed by  assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 21 killed by  assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 22 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4                                               
+           INFO     [Worker-3702] Mutant 23 killed by  assertiongenerator.py:716
+                    Test(s): 5                                                  
+           INFO     [Worker-3702] Mutant 26 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 10, 11                                    
+           INFO     [Worker-3702] Mutant 27 killed by  assertiongenerator.py:716
+                    Test(s): 5, 10, 11                                          
+           INFO     [Worker-3702] Mutant 28 killed by  assertiongenerator.py:716
+                    Test(s): 10                                                 
+           INFO     [Worker-3702] Mutant 30 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 31 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 32 killed by  assertiongenerator.py:716
+                    Test(s): 10                                                 
+           INFO     [Worker-3702] Mutant 33 killed by  assertiongenerator.py:716
+                    Test(s): 10                                                 
+           INFO     [Worker-3702] Mutant 36 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 37 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 42 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 43 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 44 killed by  assertiongenerator.py:716
+                    Test(s): 6                                                  
+           INFO     [Worker-3702] Mutant 45 killed by  assertiongenerator.py:716
+                    Test(s): 6                                                  
+           INFO     [Worker-3702] Mutant 48 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 49 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 50 killed by  assertiongenerator.py:716
+                    Test(s): 11                                                 
+           INFO     [Worker-3702] Mutant 51 killed by  assertiongenerator.py:716
+                    Test(s): 11                                                 
+           INFO     [Worker-3702] Mutant 52 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 11                                        
+           INFO     [Worker-3702] Mutant 53 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 11                                        
+           INFO     [Worker-3702] Mutant 58 killed by  assertiongenerator.py:716
+                    Test(s): 6                                                  
+           INFO     [Worker-3702] Mutant 59 killed by  assertiongenerator.py:716
+                    Test(s): 6                                                  
+           INFO     [Worker-3702] Mutant 60 killed by  assertiongenerator.py:716
+                    Test(s): 11                                                 
+           INFO     [Worker-3702] Mutant 61 killed by  assertiongenerator.py:716
+                    Test(s): 11                                                 
+           INFO     [Worker-3702] Mutant 62 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 11                                        
+           INFO     [Worker-3702] Mutant 63 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 11                                        
+           INFO     [Worker-3702] Mutant 79 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 80 killed by  assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 81 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 3, 4                                         
+           INFO     [Worker-3702] Mutant 85 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2, 3, 4                                         
+           INFO     [Worker-3702] Mutant 87 killed by  assertiongenerator.py:716
+                    Test(s): 4                                                  
+           INFO     [Worker-3702] Mutant 89 killed by  assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 90 killed by  assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 93 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 94 killed by  assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 105 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 106 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 117 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 118 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 123 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 124 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 125 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 129 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 131 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 135 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 137 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 141 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 143 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 147 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 149 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 153 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 155 killed by assertiongenerator.py:716
+                    Test(s): 5, 6                                               
+           INFO     [Worker-3702] Mutant 156 killed by assertiongenerator.py:716
+                    Test(s): 1                                                  
+           INFO     [Worker-3702] Mutant 157 killed by assertiongenerator.py:716
+                    Test(s): 7, 12                                              
+           INFO     [Worker-3702] Mutant 158 killed by assertiongenerator.py:716
+                    Test(s): 4, 8                                               
+           INFO     [Worker-3702] Mutant 159 killed by assertiongenerator.py:716
+                    Test(s): 9                                                  
+           INFO     [Worker-3702] Mutant 162 killed by assertiongenerator.py:716
+                    Test(s): 5, 6                                               
+           INFO     [Worker-3702] Mutant 163 killed by assertiongenerator.py:716
+                    Test(s): 7, 12                                              
+           INFO     [Worker-3702] Mutant 164 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 165 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 166 killed by assertiongenerator.py:716
+                    Test(s): 4, 8                                               
+           INFO     [Worker-3702] Mutant 167 killed by assertiongenerator.py:716
+                    Test(s): 9                                                  
+           INFO     [Worker-3702] Mutant 170 killed by assertiongenerator.py:716
+                    Test(s): 5, 10, 11                                          
+           INFO     [Worker-3702] Mutant 171 killed by assertiongenerator.py:716
+                    Test(s): 0, 4                                               
+           INFO     [Worker-3702] Mutant 172 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 10, 11                                    
+           INFO     [Worker-3702] Mutant 174 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 175 killed by assertiongenerator.py:716
+                    Test(s): 10                                                 
+           INFO     [Worker-3702] Mutant 176 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 178 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 180 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5                                            
+           INFO     [Worker-3702] Mutant 182 killed by assertiongenerator.py:716
+                    Test(s): 7                                                  
+           INFO     [Worker-3702] Mutant 183 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 3, 4                                         
+           INFO     [Worker-3702] Mutant 184 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 3, 4, 12                                     
+           INFO     [Worker-3702] Mutant 186 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 3                                            
+           INFO     [Worker-3702] Mutant 187 killed by assertiongenerator.py:716
+                    Test(s): 4                                                  
+           INFO     [Worker-3702] Mutant 188 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 192 killed by assertiongenerator.py:716
+                    Test(s): 1, 2                                               
+           INFO     [Worker-3702] Mutant 196 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 198 killed by assertiongenerator.py:716
+                    Test(s): 8                                                  
+           INFO     [Worker-3702] Mutant 199 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 200 killed by assertiongenerator.py:716
+                    Test(s): 3, 4                                               
+           INFO     [Worker-3702] Mutant 203 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 204 killed by assertiongenerator.py:716
+                    Test(s): 3, 9                                               
+           INFO     [Worker-3702] Mutant 207 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 208 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 211 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 212 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 215 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 216 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 218 killed by assertiongenerator.py:716
+                    Test(s): 10                                                 
+           INFO     [Worker-3702] Mutant 220 killed by assertiongenerator.py:716
+                    Test(s): 6                                                  
+           INFO     [Worker-3702] Mutant 221 killed by assertiongenerator.py:716
+                    Test(s): 11                                                 
+           INFO     [Worker-3702] Mutant 222 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 11                                        
+           INFO     [Worker-3702] Mutant 223 killed by assertiongenerator.py:716
+                    Test(s): 0, 4, 5, 6, 10, 11                                 
+           INFO     [Worker-3702] Mutant 224 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Mutant 228 killed by assertiongenerator.py:716
+                    Test(s): 1, 2, 4                                            
+           INFO     [Worker-3702] Mutant 229 killed by assertiongenerator.py:716
+                    Test(s): 3                                                  
+           INFO     [Worker-3702] Number of Surviving  assertiongenerator.py:728
+                    Mutant(s): 117 (Mutants: 0, 1, 2,                           
+                    3, 4, 5, 14, 24, 25, 29, 34, 35,                            
+                    38, 39, 40, 41, 46, 47, 54, 55,                             
+                    56, 57, 64, 65, 66, 67, 68, 69,                             
+                    70, 71, 72, 73, 74, 75, 76, 77,                             
+                    78, 82, 83, 84, 86, 88, 91, 92,                             
+                    95, 96, 97, 98, 99, 100, 101, 102,                          
+                    103, 104, 107, 108, 109, 110, 111,                          
+                    112, 113, 114, 115, 116, 119, 120,                          
+                    121, 122, 126, 127, 128, 130, 132,                          
+                    133, 134, 136, 138, 139, 140, 142,                          
+                    144, 145, 146, 148, 150, 151, 152,                          
+                    154, 160, 161, 168, 169, 173, 177,                          
+                    179, 181, 185, 189, 190, 191, 193,                          
+                    194, 195, 197, 201, 202, 205, 206,                          
+                    209, 210, 213, 214, 217, 219, 225,                          
+                    226, 227)                                                   
+           INFO     [Worker-3702] Minimizing test cases        generator.py:1314
+[16:17:31] WARNING  [Worker-3702] Experienced timeout from      execution.py:554
+                    test-case execution                                         
+           INFO     [Worker-3702] Removed 1 statement(s) from  generator.py:1509
+                    test casesusing CASE minimization                           
+           INFO     [Worker-3702] Coverage after minimization  generator.py:1448
+                    is the same as before:                                      
+                    [0.7090909090909091]                                        
+           INFO     [Worker-3702] Calculating resulting        generator.py:1138
+                    FinalBranchCoverage                                         
+[16:17:33] INFO     [Worker-3702] Written 13 test cases to     generator.py:1793
+                    /home/muba/lab13-autogen-linux-20261210/te                  
+                    sts_pynguin/test_calc.py                                    
+           INFO     [Worker-3702] Writing statistics                stats.py:418
+           INFO     [Worker-3702] Stop Pynguin Test Generation… generator.py:151
+           INFO     [Worker-3702] Worker completed task:           worker.py:110
+                    test_gen_1796890467.7909791                                 
+[16:17:33] INFO     Received result for task                       master.py:133
+                    test_gen_1796890467.7909791: 0                              
+           INFO     Stopping master-worker system                   client.py:44
+           INFO     Master-worker system stopped                    client.py:46
 
 Exit code: 0

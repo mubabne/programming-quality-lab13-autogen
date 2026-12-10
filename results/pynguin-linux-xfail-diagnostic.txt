@@ -1,0 +1,65 @@
+Command: /home/muba/lab13-autogen-linux-20261210/venv/bin/python -m pytest tests_pynguin -k "test_10 or test_11" --runxfail -vv
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /home/muba/lab13-autogen-linux-20261210/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/muba/lab13-autogen-linux-20261210
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.14.10
+collecting ... collected 13 items / 11 deselected / 2 selected
+
+tests_pynguin/test_calc.py::test_10 FAILED                               [ 50%]
+tests_pynguin/test_calc.py::test_11 FAILED                               [100%]
+
+=================================== FAILURES ===================================
+___________________________________ test_10 ____________________________________
+
+    @pytest.mark.xfail(strict=True)
+    def test_10():
+        var_72 = calc_.letter_grade(score=90)
+        assert var_72 == "A"
+>       calc_.gpa(scores=complex(-846.906, 1037.79))
+
+tests_pynguin/test_calc.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scores = (-846.906+1037.79j)
+
+    def gpa(scores):
+        if not scores:
+            raise ValueError("Дүнгүй голч бодох боломжгүй")
+>       return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'complex' object is not iterable
+
+calc.py:42: TypeError
+___________________________________ test_11 ____________________________________
+
+    @pytest.mark.xfail(strict=True)
+    def test_11():
+>       calc_.gpa(scores=[2, 60, "X<h+h)tir\\z"])
+
+tests_pynguin/test_calc.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'X<h+h)tir\\z'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_10 - TypeError: 'complex' object is not iterable
+FAILED tests_pynguin/test_calc.py::test_11 - TypeError: '<' not supported between instances of 'str' and 'int'
+======================= 2 failed, 11 deselected in 0.86s =======================
+
+Exit code: 1

@@ -413,3 +413,4 @@ TYPE_HINTS
 0.3
 --use_master_worker
 True
+-v

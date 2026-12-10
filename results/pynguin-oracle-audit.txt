@@ -1,0 +1,6 @@
+Started: 2026-12-10T16:20:36.773862+08:00
+Diagnostic: wrap total_score without editing calc.py, trace valid-other-field calls with lab in (40,50].
+..........xx.
+11 passed, 2 xfailed in 1.83s
+Accepted invalid-lab calls: 0
+pytest exit code: 0

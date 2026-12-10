@@ -6,13 +6,13 @@
 
 ## Орчин
 
-Windows 11 дээр тусдаа `venv` ашигласан. WSL дистрибуц суулгаагүй тул Windows-д тохируулж ажиллуулсан. `python --version`-ийн бодит гаралт:
+Эцсийн ажиллуулалтыг VirtualBox дахь Ubuntu дээр, Linux-ийн өөрийн `/home/muba/lab13-autogen-linux-20261210` хавтсанд хийсэн. GitHub репог шууд clone хийж, тусдаа `venv` үүсгэсэн. `python3 --version`-ийн бодит гаралт:
 
 ```text
-Python 3.13.15
+Python 3.12.3
 ```
 
-`python -m pip freeze | Select-String 'pynguin|hypothesis|pytest|mutmut'`:
+`python -m pip freeze | grep -iE 'pynguin|hypothesis|pytest|mutmut'`:
 
 ```text
 hypothesis==6.170.36
@@ -22,23 +22,23 @@ pytest==8.4.2
 pytest-cov==7.1.0
 ```
 
-Бүтэн хувилбарууд [results/pip-freeze.txt](results/pip-freeze.txt), орчны мэдээлэл [results/environment.txt](results/environment.txt)-д бий. `calc.py`, `requirements.txt`, `pyproject.toml`, `covpct.py` нь Starter хувилбар хэвээр.
+Бүтэн хувилбарууд [results/pip-freeze.txt](results/pip-freeze.txt), орчны мэдээлэл [results/environment.txt](results/environment.txt)-д бий. Ubuntu-д `ensurepip` байгаагүй тул [PyPA virtualenv zipapp](https://bootstrap.pypa.io/virtualenv.pyz)-аар орчноо үүсгэсэн; [гаралт](results/linux-virtualenv.txt), [суулгалт](results/linux-install.txt) нь хадгалагдсан. Эхний Windows хэмжилтүүдийг `results/windows/`-д тусад нь үлдээсэн. `calc.py`, `requirements.txt`, `pyproject.toml`, `covpct.py` нь Starter хувилбар хэвээр.
 
 ## A. Pynguin
 
-`PYNGUIN_DANGER_AWARE=1`, `--maximum-search-time 60 --seed 270045` тохиргоогоор ажиллуулсан. [Үүсгэлтийн гаралт](results/pynguin-run.txt)-д дөрвөн test-case timeout гарсан ч процесс 0 кодоор дуусч, тестийн файл үүссэн. Тохиргоо, хайлтын статистик [results/pynguin-search/](results/pynguin-search/)-д хадгалагдсан.
+`PYNGUIN_DANGER_AWARE=1`, `--maximum-search-time 60 --seed 270045 -v` тохиргоогоор Ubuntu дээр ажиллуулсан. [Үүсгэлтийн бүтэн гаралт](results/pynguin-run.txt), тохиргоо ба хайлтын статистик [results/pynguin-search/](results/pynguin-search/)-д бий. 60 секунд нь хайлтын төсөв; дараах assertion үүсгэх шат 230 мутант дээр ажилласан тул нийт хугацаа үүнээс урт болсон. Энэ нь нэмэлт mutmut харьцуулалтын даалгавар биш, Pynguin-ийн өөрийн assertion үүсгэх шат юм.
 
-[Тестийн гаралт](results/pytest-pynguin.txt): **23 passed, 1 xfailed**, нийт 24 тест. [covpct.py-ийн гаралт](results/coverage-pynguin.txt): **Line 38/39 = 97.4%, Branch 29/30 = 96.7%**. pytest-cov-ийн `Cover=97%` нь мөр, салааг нийлүүлсэн үзүүлэлт тул хүснэгтэд түүнийг шууд ашиглаагүй.
+[Тестийн гаралт](results/pytest-pynguin.txt): **11 passed, 2 xfailed**, нийт 13 тест. [covpct.py-ийн гаралт](results/coverage-pynguin.txt): **Line 33/39 = 84.6%, Branch 24/30 = 80.0%**. pytest-cov-ийн `Cover=83%` нь мөр, салааг нийлүүлсэн үзүүлэлт тул хүснэгтэд түүнийг шууд ашиглаагүй. Эхний Windows ажиллуулалт 23 passed, 1 xfailed, Line 97.4%, Branch 96.7% байсан; [хуучин гаралт](results/windows/pytest-pynguin.txt) тусдаа хадгалагдсан. Python хувилбар, ажиллах хурд, санамсаргүй хайлтын явцаас шалтгаалж үр дүн ялгарсан; энэ хүснэгтэд Ubuntu-гийн багцыг ашиглав.
 
 Үүссэн тестээс уншсан гурван жишээ:
 
-- `test_1`: `gpa(b"K") == 2.0` гэж хадгалсан. `bytes`-ийн `K` нь давтах үед 75 болж, C дүнгийн 2 оноо гардаг. Энэ нь ердийн оюутны онооны жагсаалтаас өөр, одоогийн Python зан төлөвийг тэмдэглэсэн regression assertion.
-- `test_3`: `gpa([False])`-ийн 0.0 гаралтыг `total_score`-ийн бүх аргумент болгож, нийлбэр 0.0 гэдгийг шалгадаг. `False`-ийг 0 гэж ашигласан нь хүний сонгох ойлгомжтой зааг утгуудаас ялгаатай.
-- `test_20`: хэд хэдэн функцийн гаралтыг дараагийн функцийн оролтод дамжуулж, `scholarship(4.0, 4.0, None) == 50` зэрэг одоогийн үр дүнг assert хийсэн. `var_0`, `var_51` зэрэг нэр нь зорилгыг тайлбарлахгүй тул regression холбоосыг гараар унших шаардлагатай.
+- `test_0`: `gpa({False}) == 0.0` гэж хадгалсан. Жагсаалтын оронд set, тооны оронд `False` ашигласан ч Python үүнийг 0 оноо гэж тооцдог. Энэ нь одоогийн зан төлөвийг тэмдэглэсэн regression assertion.
+- `test_3`: truthy string-ийг `has_violation` болгож, гарсан 0-ийг `total_score`-ийн таван аргумент болгосон. Нийлбэр 0 гэж assert хийдэг ч энэ холбоос нь хүний сонгох ойлгомжтой заагийн кейсээс ялгаатай.
+- `test_5`: `gpa(b"\x05/") == 0.0` гэж хадгалсан; bytes нь давтахад 5, 47 болж хоёулаа F дүн авдаг. Дараах `gpa([-1, string])` нь эхний сөрөг оноон дээр `ValueError` өгөхийг шалгадаг тул хожуу орсон string-ийн алдаа хүрэгдэхгүй. `var_64` зэрэг нэр нь тестийн зорилгыг өөрөө тайлбарлахгүй.
 
-`test_23`-д Pynguin өөрөө `@pytest.mark.xfail(strict=True)` тавьсан. [Тэмдэглэгээг түр үл тоосон оношилгоо](results/pynguin-typeerror.txt)-нд `scholarship(gpa_val=str, credits=50, has_violation=332.9)` нь `calc.py:46` дээр `TypeError` өгсөн. Тоон GPA-ийн оронд `str` классыг дамжуулсан тул энэ нь лабораторийн нуугдсан мужийн алдааг олсон гэсэн үг биш; спецификаци ийм төрлийн оролтод заавал ямар exception өгөхийг заагаагүй.
+`test_10`, `test_11`-д Pynguin өөрөө `@pytest.mark.xfail(strict=True)` тавьсан. [Тэмдэглэгээг түр үл тоосон оношилгоо](results/pynguin-linux-xfail-diagnostic.txt)-нд `test_10` нь `gpa(complex(-846.906, 1037.79))` дуудлагаар `calc.py:42` дээр «complex object is not iterable» TypeError өгсөн. `test_11` нь онооны жагсаалтад string оруулж, `calc.py:23` дээр тоотой харьцуулах TypeError өгсөн. Эдгээр нь нуугдсан лабын мужийн алдаа биш; спецификаци ийм төрлийн оролтод заавал ямар exception өгөхийг заагаагүй.
 
-Энэ багц нуугдсан алдааг илрүүлээгүй. Лабын 40-өөс их, 50-аас хэтрээгүй утгыг зөв гэж хадгалсан assertion энэ үүсгэлтэд байхгүй. Pynguin нь одоогийн хэрэгжилтээс хүлээлт үүсгэдэг тул спецификацитай зөрсөн үр дүнг өөрөө буруу гэж шийдэх oracle байхгүй. Өндөр хамралт нь олон салаа ажилласныг харуулна; шаардлага зөв хэрэгжсэнийг дангаар батлахгүй.
+Энэ багц нуугдсан алдааг илрүүлээгүй. Лабын 40-өөс их, 50-аас хэтрээгүй утгыг зөв гэж хадгалсан assertion энэ үүсгэлтэд байхгүй; эх файлыг өөрчлөхгүй дуудлагыг ажигласан [оношилгоонд](results/pynguin-oracle-audit.txt) ийм хүлээн авсан оролт 0 байсан. Pynguin нь одоогийн хэрэгжилтээс хүлээлт үүсгэдэг тул спецификацитай зөрсөн үр дүнг өөрөө буруу гэж шийдэх oracle байхгүй. Хамралт нь ямар салаа ажилласныг харуулна; шаардлага зөв хэрэгжсэнийг дангаар батлахгүй.
 
 ## B. Hypothesis
 
@@ -56,13 +56,13 @@ delta=1
 
 Тест `lab`-ыг `cap + delta` болгосны дараах бодит дуудлага нь `total_score(0, 41, 0, 0, 0)`. Спецификациар лаб 0–40 тул `ValueError` гарах ёстой ч 41 буцаадаг. Иймээс буцаах утгыг зөвхөн 0–100 эсэхээр шалгасан property энэ жишээг барихгүй. Улаан гаралт үүссэн үеийн тестүүд тусдаа commit-д хадгалагдсан.
 
-Дараагийн шатанд яг энэ жишээг `@example(values={...бүх талбар 0...}, delta=1)`-ээр тогтоож, зөвхөн `lab-40` параметрт `xfail(strict=True)` нэмсэн. Бусад 9 заагийн гэрээ энгийн ногоон тест хэвээр. Алдаа засагдвал энэ параметр XPASS болж багцыг улаан болгоно; `calc.py`-д засвар хийгээгүй. [Эцсийн гаралт](results/pytest-hypothesis.txt): **27 passed, 1 xfailed**. [Хамралт](results/coverage-hypothesis.txt): **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**. Тогтсон жишээ нь `.hypothesis/` сангүй шинэ clone дээр ч заавал ажиллана.
+Дараагийн шатанд яг энэ жишээг `@example(values={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, delta=1)`-ээр тогтоож, зөвхөн `lab-40` параметрт `xfail(strict=True)` нэмсэн. Бусад 9 заагийн гэрээ энгийн ногоон тест хэвээр. Алдаа засагдвал энэ параметр XPASS болж багцыг улаан болгоно; `calc.py`-д засвар хийгээгүй. [Эцсийн гаралт](results/pytest-hypothesis.txt): **27 passed, 1 xfailed**. [Хамралт](results/coverage-hypothesis.txt): **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**. Тогтсон жишээ нь `.hypothesis/` сангүй шинэ clone дээр ч заавал ажиллана.
 
 ## C. Хоёр AI-ийн тест
 
 AI 1 нь OpenAI Codex (GPT-6, платформын таних нэр; нарийн snapshot ил гараагүй), AI 2 нь Claude Code 2.1.337-аар дуудсан `claude-opus-5-5`. Хоёуланд нь `calc.py`-г толгойн спецификацитай нь бүтнээр өгсөн. Эхний хүсэлтүүд, хэмжилтийн дараах нэмэлт хүсэлтүүд [prompts/ai1.md](prompts/ai1.md), [prompts/ai2.md](prompts/ai2.md)-д бий. Claude-ийн хоёр хүсэлт тус бүр нэг model turn байсан; файл унших, команд ажиллуулах, бусад agent дуудах хэрэгсэл идэвхгүй байсан.
 
-Windows дахь эхний хэмжилтүүд:
+Давталтын хүсэлтүүдийг Windows-ийн эхний хэмжилтээр өгсөн. Доорх нь ижил baseline болон сайжруулсан AI кодыг Ubuntu дээр дахин ажиллуулсан хэмжилт; тоонууд Windows-ийнхтой ижил гарсан:
 
 | AI | Өмнөх тестийн гаралт | Өмнөх Line / Branch | Дараах тестийн гаралт | Дараах Line / Branch |
 | --- | --- | --- | --- | --- |
@@ -92,14 +92,14 @@ Codex-ийн `Missing` баганад 41, 56 байсан: хоосон GPA жа
 
 ## Харьцуулалт
 
-Доорх нь эхний Windows ажиллуулалтын бодит хэмжилт. AI мөрүүд нь давталтын дараах багц; Line/Branch хувь бүр тухайн JSON-ийн `totals`-оос `covpct.py`-аар гарсан.
+Доорх нь Ubuntu ажиллуулалтын бодит хэмжилт. AI мөрүүд нь давталтын дараах багц; Line/Branch хувь бүр тухайн JSON-ийн `totals`-оос `covpct.py`-аар гарсан.
 
 | Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? | Нотолгоо |
 | --- | ---: | ---: | --- | --- |
-| Pynguin | 97.4 | 96.7 | Үгүй | [JSON](results/windows/cov-pynguin.json), [гаралт](results/windows/pytest-pynguin.txt) |
-| Hypothesis | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/windows/cov-hypothesis.json), [улаан гаралт](results/windows/hypothesis-bug.txt) |
-| AI 1 — OpenAI Codex | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/windows/cov-ai1-after.json), [гаралт](results/windows/pytest-ai1-after.txt) |
-| AI 2 — Claude Opus 5.5 | 100.0 | 100.0 | Тийм, 40 < lab ≤ 50 | [JSON](results/windows/cov-ai2-after.json), [гаралт](results/windows/pytest-ai2-after.txt) |
+| Pynguin | 84.6 | 80.0 | Үгүй | [JSON](results/cov-pynguin.json), [гаралт](results/pytest-pynguin.txt) |
+| Hypothesis | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/cov-hypothesis.json), [улаан гаралт](results/hypothesis-bug.txt) |
+| AI 1 — OpenAI Codex | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/cov-ai1-after.json), [гаралт](results/pytest-ai1-after.txt) |
+| AI 2 — Claude Opus 5.5 | 100.0 | 100.0 | Тийм, 40 < lab ≤ 50 | [JSON](results/cov-ai2-after.json), [гаралт](results/pytest-ai2-after.txt) |
 
 ## Дүгнэлт
 
@@ -110,7 +110,8 @@ Pynguin олон төрлийн оролтоор салаануудыг хурд
 Python 3.11+ орчинд репогийн root хавтсаас:
 
 ```bash
-python3 -m venv venv
+curl -o /tmp/lab13-virtualenv.pyz https://bootstrap.pypa.io/virtualenv.pyz
+python3 /tmp/lab13-virtualenv.pyz venv
 source venv/bin/activate
 python -m pip install -r requirements.txt
 pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2

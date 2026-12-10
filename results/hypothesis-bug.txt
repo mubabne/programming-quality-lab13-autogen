@@ -1,46 +1,17 @@
-Started: 2026-12-10T15:38:27.359949+08:00
-Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pytest tests_hypothesis -v
+Started: 2026-12-10T16:17:54.142983+08:00
+Command: /home/muba/lab13-autogen-linux-20261210/venv/bin/python -m pytest tests_hypothesis/test_properties.py --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-hypothesis-before.json
 
-============================= test session starts =============================
-platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe
-cachedir: .pytest_cache
-hypothesis profile 'default'
-rootdir: C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/muba/lab13-autogen-linux-20261210
 configfile: pyproject.toml
-plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
-collecting ... collected 28 items
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.14.10
+collected 28 items
 
-tests_hypothesis/test_properties.py::test_letter_grade_in_valid_set PASSED [  3%]
-tests_hypothesis/test_properties.py::test_letter_grade_is_monotone PASSED [  7%]
-tests_hypothesis/test_properties.py::test_letter_grade_rejects_out_of_range[below] PASSED [ 10%]
-tests_hypothesis/test_properties.py::test_letter_grade_rejects_out_of_range[above] PASSED [ 14%]
-tests_hypothesis/test_properties.py::test_gpa_stays_in_range PASSED      [ 17%]
-tests_hypothesis/test_properties.py::test_gpa_repeating_list_does_not_change_average PASSED [ 21%]
-tests_hypothesis/test_properties.py::test_gpa_of_constant_scores_matches_grade_points PASSED [ 25%]
-tests_hypothesis/test_properties.py::test_gpa_rejects_empty_list PASSED  [ 28%]
-tests_hypothesis/test_properties.py::test_gpa_rejects_one_invalid_score[below] PASSED [ 32%]
-tests_hypothesis/test_properties.py::test_gpa_rejects_one_invalid_score[above] PASSED [ 35%]
-tests_hypothesis/test_properties.py::test_scholarship_in_valid_set PASSED [ 39%]
-tests_hypothesis/test_properties.py::test_scholarship_violation_always_disqualifies PASSED [ 42%]
-tests_hypothesis/test_properties.py::test_scholarship_is_monotone_in_gpa PASSED [ 46%]
-tests_hypothesis/test_properties.py::test_scholarship_rejects_invalid_input[gpa-below] PASSED [ 50%]
-tests_hypothesis/test_properties.py::test_scholarship_rejects_invalid_input[gpa-above] PASSED [ 53%]
-tests_hypothesis/test_properties.py::test_scholarship_rejects_invalid_input[credits-below] PASSED [ 57%]
-tests_hypothesis/test_properties.py::test_total_score_range_and_sum PASSED [ 60%]
-tests_hypothesis/test_properties.py::test_total_score_attendance_increment PASSED [ 64%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_lower_bound[att] PASSED [ 67%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_lower_bound[lab] PASSED [ 71%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_lower_bound[quiz1] PASSED [ 75%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_lower_bound[quiz2] PASSED [ 78%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_lower_bound[exam] PASSED [ 82%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[att-10] PASSED [ 85%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[lab-40] FAILED [ 89%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[quiz1-10] PASSED [ 92%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[quiz2-10] PASSED [ 96%]
-tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[exam-30] PASSED [100%]
+tests_hypothesis/test_properties.py ........................F...         [100%]
 
-================================== FAILURES ===================================
-______________ test_total_score_rejects_each_upper_bound[lab-40] ______________
+=================================== FAILURES ===================================
+______________ test_total_score_rejects_each_upper_bound[lab-40] _______________
 
 field = 'lab', cap = 40
 
@@ -48,8 +19,8 @@ field = 'lab', cap = 40
 >   @bounded
              
 
-tests_hypothesis\test_properties.py:127: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests_hypothesis/test_properties.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 field = 'lab', cap = 40
 values = {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...}, delta = 1
@@ -60,7 +31,6 @@ values = {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...}, delta = 1
     def test_total_score_rejects_each_upper_bound(field, cap, values, delta):
         values = {**values, field: cap + delta}
 >       with pytest.raises(ValueError):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE <class 'ValueError'>
 E       Failing test case: test_total_score_rejects_each_upper_bound(
 E           field='lab',
@@ -74,13 +44,22 @@ E           delta=1,
 E       )
 E       Explanation:
 E           These lines were always and only run by failing test cases:
-E               C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\calc.py:64
+E               /home/muba/lab13-autogen-linux-20261210/calc.py:64
 
-tests_hypothesis\test_properties.py:131: Failed
-================================= Hypothesis ==================================
-`git apply .hypothesis\patches\2026-12-10--72ad00e4.patch` to add failing test cases to your code.
-=========================== short test summary info ===========================
+tests_hypothesis/test_properties.py:131: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-hypothesis-before.json
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-10--b732d117.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
 FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_each_upper_bound[lab-40]
-======================== 1 failed, 27 passed in 2.25s =========================
+======================== 1 failed, 27 passed in 20.50s =========================
 
 Exit code: 1

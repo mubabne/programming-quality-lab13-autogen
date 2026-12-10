@@ -1,0 +1,31 @@
+Started: 2026-12-10T16:19:26.362311+08:00
+Command: /home/muba/lab13-autogen-linux-20261210/venv/bin/python -m pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2 --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-all.json
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/muba/lab13-autogen-linux-20261210
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.14.10
+collected 342 items
+
+tests_pynguin/test_calc.py ..........xx.                                 [  3%]
+tests_hypothesis/test_properties.py ........................x...         [ 11%]
+tests_ai1/test_calc.py ...............................x.........         [ 23%]
+tests_ai2/test_calc.py ................................................. [ 38%]
+....................................................................xxxx [ 59%]
+.................xxx..................................                   [ 75%]
+tests_ai2/test_iteration.py ............................................ [ 88%]
+......................xx.................                                [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-all.json
+======================= 329 passed, 13 xfailed in 23.69s =======================
+
+Exit code: 0

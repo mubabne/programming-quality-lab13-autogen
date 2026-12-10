@@ -1,0 +1,10 @@
+Started: 2026-12-10T16:12:29.314507+08:00
+Command: /usr/bin/python3 /home/muba/lab13-virtualenv.pyz venv
+
+created virtual environment CPython3.12.3.final.0-64-x86_64 in 3987ms
+  creator CPython3Posix(dest=/home/muba/lab13-autogen-linux-20261210/venv, clear=False, no_vcs_ignore=False, venv_redirect=None, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, app_data_dir=/home/muba/.cache/virtualenv)
+    added seed packages: pip==26.3
+  activators BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshActivator
+
+Exit code: 0

@@ -1,5 +1,5 @@
-Started: 2026-12-10T15:40:35.513897+08:00
-Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" covpct.py results/cov-ai1-before.json
+Started: 2026-12-10T16:18:53.265702+08:00
+Command: /home/muba/lab13-autogen-linux-20261210/venv/bin/python covpct.py results/cov-ai1-before.json
 
 results/cov-ai1-before.json: Line 37/39 = 94.9%  Branch 28/30 = 93.3%
 
