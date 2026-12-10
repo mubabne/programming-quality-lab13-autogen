@@ -84,3 +84,18 @@ def total_score(att, lab, quiz1, quiz2, exam):
 Model reported by CLI: claude-opus-5-5
 Initial response: one model turn; no tools enabled. The initial test file is preserved in the baseline commit.
 
+
+## Coverage iteration
+
+Date: 2026-12-10 (Asia/Ulaanbaatar)
+
+Coverage iteration for the same calc.py module (source and previous test file are below). The real initial run collected 175 tests: 168 passed, 7 failed. Line coverage was 39/39 = 100.0%, branch coverage 30/30 = 100.0%; term-missing has no missing lines. Do not pretend there is a coverage gap. The four invalid-lab cases 40.01,41,45,50 did not raise; total_score(10,50,10,10,30), (10,45,10,10,30), (10,40.5,10,10,30) returned 110,105,100.5. These are code defects under the docstring, so all seven existing failing cases will be retained with strict xfail. No initial expectation contradicted the spec.
+
+Write an ADDITIONAL small test_iteration.py file, not a replacement. Improve boundary precision using math.nextafter at letter-grade and scholarship thresholds, add a GPA metamorphic relation, and strengthen the invalid-lab contract: the original invariant-only case total_score(0,50,0,0,0) passes even though ValueError is required. Include a pinned test for that case and an immediate float above lab=40, with xfail(strict=True, reason=...) because they expose the known implementation defect. Leave unrelated paths as ordinary passing tests. Use short natural Mongolian comments only if needed. Do not change calc.py, use tools, or delegate. Return only the complete additional Python file, no fences or explanation.
+
+The unchanged module and full initial test file were also included in the request.
+
+
+Iteration model reported by CLI: claude-opus-5-5
+Iteration response: one model turn; no tools enabled.
+

@@ -58,6 +58,38 @@ delta=1
 
 Дараагийн шатанд яг энэ жишээг `@example(values={...бүх талбар 0...}, delta=1)`-ээр тогтоож, зөвхөн `lab-40` параметрт `xfail(strict=True)` нэмсэн. Бусад 9 заагийн гэрээ энгийн ногоон тест хэвээр. Алдаа засагдвал энэ параметр XPASS болж багцыг улаан болгоно; `calc.py`-д засвар хийгээгүй. [Эцсийн гаралт](results/pytest-hypothesis.txt): **27 passed, 1 xfailed**. [Хамралт](results/coverage-hypothesis.txt): **Line 39/39 = 100.0%, Branch 30/30 = 100.0%**. Тогтсон жишээ нь `.hypothesis/` сангүй шинэ clone дээр ч заавал ажиллана.
 
+## C. Хоёр AI-ийн тест
+
+AI 1 нь OpenAI Codex (GPT-6, платформын таних нэр; нарийн snapshot ил гараагүй), AI 2 нь Claude Code 2.1.337-аар дуудсан `claude-opus-5-5`. Хоёуланд нь `calc.py`-г толгойн спецификацитай нь бүтнээр өгсөн. Эхний хүсэлтүүд, хэмжилтийн дараах нэмэлт хүсэлтүүд [prompts/ai1.md](prompts/ai1.md), [prompts/ai2.md](prompts/ai2.md)-д бий. Claude-ийн хоёр хүсэлт тус бүр нэг model turn байсан; файл унших, команд ажиллуулах, бусад agent дуудах хэрэгсэл идэвхгүй байсан.
+
+Windows дахь эхний хэмжилтүүд:
+
+| AI | Өмнөх тестийн гаралт | Өмнөх Line / Branch | Дараах тестийн гаралт | Дараах Line / Branch |
+| --- | --- | --- | --- | --- |
+| Codex | 38 passed, 1 failed | 94.9% / 93.3% | 40 passed, 1 xfailed | 100.0% / 100.0% |
+| Claude Opus 5.5 | 168 passed, 7 failed | 100.0% / 100.0% | 251 passed, 9 xfailed | 100.0% / 100.0% |
+
+Codex-ийн `Missing` баганад 41, 56 байсан: хоосон GPA жагсаалтын exception ба тэтгэлэггүй эцсийн буцаалт. Эдгээрт хоёр тест нэмээд хамралтыг дахин хэмжсэн. Claude эхний удаад бүх мөр, салааг ажиллуулсан тул дутуу мөр байгаагүй. Нэмэлт хүсэлтээр `math.nextafter` ашигласан заагийн тест, GPA-ийн метаморф хамаарал, сул инвариантыг нөхөх алдааны гэрээ нэмүүлсэн; хамралт 100% хэвээр, харин шалгасан хүлээлтүүд нэмэгдсэн. Бүх өмнө/дараах JSON болон pytest, `covpct.py`-ийн текст гаралт `results/`-д тусдаа бий.
+
+### Улаан тестүүдийн ангилал
+
+Дараах мөрүүд нь эхний хувилбаруудын тестийн мөрийг заана: Codex baseline commit `5dce778`, Claude baseline commit `9d6a4ad`. Бүгдийн үндсэн шалтгаан нь `calc.py:62` дахь `lab > 50` шалгалт; oracle нь `lab > 40`-д `ValueError` шаарддаг.
+
+| Тест | Алдааны мөр / шинж | Аль нь буруу | Хийсэн үйлдэл |
+| --- | --- | --- | --- |
+| Codex `test_total_score_invalid[1-41]` | test_calc.py:58, ValueError гараагүй | Код | Тухайн параметрийг strict xfail болгож хадгалсан |
+| Claude `test_total_score_lab_out_of_range_raises[40.01]` | test_calc.py:231, ValueError гараагүй | Код | Тухайн параметрийг strict xfail болгосон |
+| Claude `test_total_score_lab_out_of_range_raises[41]` | test_calc.py:231, ValueError гараагүй | Код | Тухайн параметрийг strict xfail болгосон |
+| Claude `test_total_score_lab_out_of_range_raises[45]` | test_calc.py:231, ValueError гараагүй | Код | Тухайн параметрийг strict xfail болгосон |
+| Claude `test_total_score_lab_out_of_range_raises[50]` | test_calc.py:231, ValueError гараагүй | Код | Тухайн параметрийг strict xfail болгосон |
+| Claude `test_total_score_never_returns_above_100[10-50-10-10-30]` | test_calc.py:268, 110 буцаасан | Код | Assert-ийг хэвээр хадгалж strict xfail болгосон |
+| Claude `test_total_score_never_returns_above_100[10-45-10-10-30]` | test_calc.py:268, 105 буцаасан | Код | Assert-ийг хэвээр хадгалж strict xfail болгосон |
+| Claude `test_total_score_never_returns_above_100[10-40.5-10-10-30]` | test_calc.py:268, 100.5 буцаасан | Код | Assert-ийг хэвээр хадгалж strict xfail болгосон |
+
+Эхний улаан тестүүдээс AI-ийн хүлээлт спекийг зөрчсөн жишээ гараагүй тул hallucination гэж зохиомлоор бүртгээгүй. Claude-ийн эхний `total_score(0, 50, 0, 0, 0)`-ийн зөвхөн 0–100 инвариант шалгасан кейс ногоон байсан ч алдааны гэрээг бүрэн шалгаагүй. Давталтаар үүнд заавал `ValueError` шаардах тогтсон тест, мөн `math.nextafter(40.0, inf)`-ийн тест нэмсэн; эдгээр хоёр шинэ кейс мөн strict xfail. Эхний тестүүдээс нэгийг ч устгаагүй, exception хүлээлтийг сулруулаагүй; давхардсан тайлбар комментуудыг цөөлсөн.
+
+Хоёр AI хоёулаа нуугдсан алдааг илрүүлсэн. Спецификаци өгсөн учраас 40 гэсэн зөв дээд хязгаарыг хэрэгжилтийн 50-тай харьцуулсан хүлээлт гаргах боломжтой байв. Зөвхөн хэрэгжилтийг дуурайж тест бичвэл 41–50-г зөв гэж баталгаажуулж болох юм. AI-ийн гаралтыг шууд зөв гэж үзээгүй: тооцоолол, exception-ийн гэрээ бүрийг oracle болон бодит pytest гаралттай тулгасан.
+
 ## Эх сурвалж
 
 Багшийн Teams дахь Lab 13 заавар болон `calc.py`-ийн толгойн спецификацийг ашигласан. Хэрэгслийн ажиллуулах нөхцөлийг [Pynguin Quickstart](https://pynguin.readthedocs.io/latest/user/quickstart.html)-аас шалгасан. Багшийн Word файл, starter архивыг репод оруулаагүй.

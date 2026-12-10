@@ -80,3 +80,9 @@ def total_score(att, lab, quiz1, quiz2, exam):
 
 ```
 
+## Coverage iteration
+
+Date: 2026-12-10 (Asia/Ulaanbaatar)
+
+The first real run collected 39 tests: 38 passed and one failed. Coverage was Line 37/39 = 94.9%, Branch 28/30 = 93.3%. term-missing reports calc.py lines 41 and 56: the empty-list GPA error and the no-award scholarship return. Add focused tests for these missing paths. Keep the existing invalid-lab test: total_score(0, 41, 0, 0, 0) must raise ValueError under the docstring, so its failure is an implementation defect. Mark only that case xfail(strict=True) with a specific reason; do not change calc.py or weaken the expectation. Do not add expectations outside the specification.
+
