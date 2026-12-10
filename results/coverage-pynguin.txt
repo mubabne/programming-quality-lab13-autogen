@@ -1,0 +1,6 @@
+Started: 2026-12-10T15:36:48.798415+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" covpct.py results/cov-pynguin.json
+
+results/cov-pynguin.json: Line 38/39 = 97.4%  Branch 29/30 = 96.7%
+
+Exit code: 0

@@ -1,0 +1,46 @@
+Started: 2026-12-10T15:35:43.934338+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pip freeze
+
+black==25.12.0
+bytecode==0.17.0
+click==8.5.1
+colorama==0.4.6
+coverage==7.18.0
+dill==0.4.1
+docstring_parser==0.18.0
+hypothesis==6.170.36
+iniconfig==2.3.1
+Jinja2==3.1.6
+libcst==1.9.0
+linkify-it-py==2.2.0
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+mdit-py-plugins==0.7.0
+mdurl==0.1.2
+multiprocess==0.70.19
+mutmut==3.10.0
+mypy_extensions==1.2.0
+networkx==3.7
+packaging==26.4
+pathspec==1.1.1
+platformdirs==4.14.10
+pluggy==1.7.0
+psutil==7.2.2
+Pygments==2.21.0
+pynguin==0.48.0
+pytest==8.4.2
+pytest-cov==7.1.0
+pytokens==0.4.1
+PyYAML-ft==8.0.0
+rich==14.3.4
+rstr==3.2.2
+setproctitle==1.3.8
+setuptools==80.10.2
+simple-parsing==0.1.9
+sortedcontainers==2.4.0
+textual==8.2.8
+toml==0.10.2
+typeshed_client==2.15.0
+typing_extensions==4.16.0
+
+Exit code: 0

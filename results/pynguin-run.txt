@@ -1,0 +1,9 @@
+Started: 2026-12-10T15:35:11.182229+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pynguin --project-path . --module-name calc --output-path tests_pynguin --maximum-search-time 60 --seed 270045
+
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+Experienced timeout from test-case execution
+
+Exit code: 0

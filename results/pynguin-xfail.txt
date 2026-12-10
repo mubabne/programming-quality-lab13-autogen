@@ -1,0 +1,17 @@
+Started: 2026-12-10T15:36:59.315535+08:00
+Command: "C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen\venv\Scripts\python.exe" -m pytest tests_pynguin -k test_23 -rx
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell G15\Desktop\Shutis\juniorYear\AIUsage\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 24 items / 23 deselected / 1 selected
+
+tests_pynguin\test_calc.py x                                             [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests_pynguin/test_calc.py::test_23
+====================== 23 deselected, 1 xfailed in 0.49s ======================
+
+Exit code: 0
