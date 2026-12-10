@@ -90,6 +90,41 @@ Codex-ийн `Missing` баганад 41, 56 байсан: хоосон GPA жа
 
 Хоёр AI хоёулаа нуугдсан алдааг илрүүлсэн. Спецификаци өгсөн учраас 40 гэсэн зөв дээд хязгаарыг хэрэгжилтийн 50-тай харьцуулсан хүлээлт гаргах боломжтой байв. Зөвхөн хэрэгжилтийг дуурайж тест бичвэл 41–50-г зөв гэж баталгаажуулж болох юм. AI-ийн гаралтыг шууд зөв гэж үзээгүй: тооцоолол, exception-ийн гэрээ бүрийг oracle болон бодит pytest гаралттай тулгасан.
 
+## Харьцуулалт
+
+Доорх нь эхний Windows ажиллуулалтын бодит хэмжилт. AI мөрүүд нь давталтын дараах багц; Line/Branch хувь бүр тухайн JSON-ийн `totals`-оос `covpct.py`-аар гарсан.
+
+| Арга | Line % | Branch % | Нуугдсан алдааг олсон уу? | Нотолгоо |
+| --- | ---: | ---: | --- | --- |
+| Pynguin | 97.4 | 96.7 | Үгүй | [JSON](results/windows/cov-pynguin.json), [гаралт](results/windows/pytest-pynguin.txt) |
+| Hypothesis | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/windows/cov-hypothesis.json), [улаан гаралт](results/windows/hypothesis-bug.txt) |
+| AI 1 — OpenAI Codex | 100.0 | 100.0 | Тийм, lab=41 | [JSON](results/windows/cov-ai1-after.json), [гаралт](results/windows/pytest-ai1-after.txt) |
+| AI 2 — Claude Opus 5.5 | 100.0 | 100.0 | Тийм, 40 < lab ≤ 50 | [JSON](results/windows/cov-ai2-after.json), [гаралт](results/windows/pytest-ai2-after.txt) |
+
+## Дүгнэлт
+
+Pynguin олон төрлийн оролтоор салаануудыг хурдан ажиллуулж, одоогийн зан төлөвийн regression багц үүсгэсэн. Гэхдээ өөрийн ажигласан үр дүнг oracle болгосон тул лабын зөв дээд хязгаарыг тогтоож чадаагүй. Hypothesis-д талбар бүрийн алдааны гэрээг тусгаарлаж өгснөөр лабын 41 гэсэн жижиг сөрөг жишээ олдсон. Зөвхөн гаралтын мужийг шалгасан шинж нь ийм буруу оролтыг буцаасан 41-ийг зөвшөөрөх байв. Хоёр AI спецификациас хүлээлт гаргаж алдааг барьсан ч тэдний тестийг бодитоор ажиллуулж, oracle-той тулгах шаардлага хэвээр байлаа. Claude-ийн давталтаар хамралт өсөөгүй боловч хөвөгч цэгийн нарийн зааг, метаморф хамаарал нэмэгдсэн. Лаб 9-ийн хамралт, Лаб 11-ийн mutation testing-тэй холбовол ажилласан мөрийн тоо нь assertion буруу хэрэгжилтийг ялгах чадвартай адил хэмжүүр биш. Тооцооллын дүрэмтэй модульд Hypothesis-ийн гэрээ, AI-ийн заагийн тест, Pynguin-ийн regression тестийг хослуулан хэрэглэх нь тохиромжтой. strict xfail ба тогтсон сөрөг жишээ нь мэдэгдсэн алдааг нуухгүй хадгалж, хэрэгжилт засагдвал хүлээлтийг дахин хянах дохио өгдөг.
+
+## Дахин ажиллуулах
+
+Python 3.11+ орчинд репогийн root хавтсаас:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+pytest tests_pynguin tests_hypothesis tests_ai1 tests_ai2
+```
+
+Багцын хамралтыг тусад нь хэмжих жишээ:
+
+```bash
+pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-hypothesis.json
+python covpct.py results/cov-hypothesis.json
+```
+
+`calc.py`-г өөрчлөлгүй үлдээснийг `git diff e6fce1c HEAD -- calc.py`-аар шалгаж болно. Эхний улаан багцууд, дараах strict xfail тэмдэглэгээ, хоёр AI-ийн baseline ба давталтууд тус тусын бодит commit-д бий. Тест, тайланг AI-ийн тусламжтай бэлтгэж, бүх дурдсан үр дүнг хадгалсан командын гаралтаар шалгасан.
+
 ## Эх сурвалж
 
 Багшийн Teams дахь Lab 13 заавар болон `calc.py`-ийн толгойн спецификацийг ашигласан. Хэрэгслийн ажиллуулах нөхцөлийг [Pynguin Quickstart](https://pynguin.readthedocs.io/latest/user/quickstart.html)-аас шалгасан. Багшийн Word файл, starter архивыг репод оруулаагүй.
